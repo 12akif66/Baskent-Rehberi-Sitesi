@@ -23,10 +23,10 @@ body {
 }
 
 
-
 h2, h3 {
     color: var(--ana-renk);
 }
+
 /* Genel link rengi ve fareyle üzerine gelince renk değişimi */
 a {
     color: var(--baglanti-renk);
@@ -46,12 +46,19 @@ header {
     background-color: var(--ana-renk);
 }
 
+/* Üst çubuktaki buton hover */
+header button:hover {
+    background-color: white;
+    color: var(--ana-renk);
+}
+
 header h1 {
     margin: 0;
     font-size: 1.4rem;
     color: white;
 }
-/* Menüyü en sağa yaslar */
+
+/* Menüyü en sağa yaslamak için */
 nav {
     margin-left: auto;
 }
@@ -193,21 +200,104 @@ footer {
 }
 
 
+
+/*Karanlık Mod */
+
+/* body etiketine JS ile karanlik sınıfı eklenince renkler güncellenir */
+body.karanlik {
+    --zemin: #1A1416;          
+    --metin: #F3EFEA;
+    --ana-renk: #E09F3E;  
+    --baglanti-renk: #F4B95A;  
+    --kenar: #4A353B;          
+}
+
+/* Ortadaki beyaz kutuyu koyu hale çevirir */
+body.karanlik main {
+    background-color: #261C1F;
+}
+
+/* Üst şerit daha koyu olur farklı olsun diye */
+body.karanlik header {
+    background-color: #120B0D;
+}
+
+/* Tablo başlığını koyu bordo tutar */
+body.karanlik th {
+    background-color: #4A141E;
+    color: #F3EFEA;
+}
+
+/* Altın renkli buton ve aktif menü linklerindeki yazı koyu kalıp net okunsun diye */
+body.karanlik nav a.aktif,
+body.karanlik nav a:hover,
+body.karanlik button {
+    color: #1A1416;
+}
+
+body.karanlik button:hover {
+    background-color: #6B1D2A;
+    color: #F3EFEA;
+}
+
+
+
+
+#menuDugme {
+    display: none;
+}
+
 /* Mobilde giriş için media kısmı */
 
 /* Mobil Uyum için Ekran 600 piksel veya daha dar olunca devreye girer */
 @media (max-width: 600px) {
     header {
-        flex-direction: column;
-        align-items: flex-start;
+        padding: 12px 16px;
+        gap: 8px;
     }
 
+    header h1 {
+        font-size: 1.1rem;
+    }
+
+    #tema {
+        margin-left: auto;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+
+    #menuDugme {
+        display: block;
+        padding: 6px 12px;
+        font-size: 1.1rem;
+        position: relative;
+        z-index: 1001;
+    }
+
+    /* Sağdan kayan menü */
     nav {
-        margin-left: 0;
+        position: fixed;
+        top: 0;
+        right: -260px;
+        width: 250px;
+        height: 100vh;
+        background-color: var(--ana-renk);
+        padding: 70px 20px 20px;
+        transition: right 0.3s;
+        z-index: 1000;
+    }
+
+    nav.acik {
+        right: 0;
+    }
+
+    body.karanlik nav {
+        background-color: #120B0D;
     }
 
     nav ul {
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 12px;
     }
 
     main {
