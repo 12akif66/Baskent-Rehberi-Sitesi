@@ -5,24 +5,24 @@ Drive video linki: https://drive.google.com/drive/folders/1EVPmRXaQBqhaM4Wfuj6qv
 Haftalık İlerleme
 
 1. Hafta
-- Proje konusu olarak Başkent Rehberi belirlendi ve haftalık plan hazırlandı.
-- GitHub deposu, klasör yapısı ve ilk README dosyası oluşturuldu.
+Proje konusu olarak Başkent Rehberi belirlendi ve haftalık plan hazırlandı.
+GitHub deposu, klasör yapısı ve ilk README dosyası oluşturuldu.
 
 2. Hafta
-- Sitenin 5 HTML sayfası (Ana Sayfa, Gezilecek Yerler, Müzeler, Ne Yenir?, Ziyaretçi Defteri) oluşturuldu.
-- Sayfa iskeleti semantik etiketlerle kuruldu ve üst menü bağlantıları eklendi.
+Sitenin 5 HTML sayfası (Ana Sayfa, Gezilecek Yerler, Müzeler, Ne Yenir?, Ziyaretçi Defteri) oluşturuldu.
+Sayfa iskeleti semantik etiketlerle kuruldu ve üst menü bağlantıları eklendi.
 
 3. Hafta
-- Gezilecek yerler, müzeler ve lezzetler için tanıtım yazıları yazılıp fotoğraflar eklendi.
-- Ne Yenir sayfasına mekan ve fiyat tabloları eklendi.
-- Ziyaretçi Defteri sayfasına yorum formu yapıldı.
+Gezilecek yerler, müzeler ve lezzetler için tanıtım yazıları yazılıp fotoğraflar eklendi.
+Ne Yenir sayfasına mekan ve fiyat tabloları eklendi.
+Ziyaretçi Defteri sayfasına yorum formu yapıldı.
 
 4. Hafta
-- style.css dosyası oluşturulup renkler, yazı tipi, tablolar ve form tasarlandı.
-- Ana sayfaya 4'lü manzara galerisi eklendi, üst menü ve galeri Flexbox ile hizalandı.
-- Dar ekranlar için medya sorgusu (@media) ile mobil uyum sağlandı.
+style.css dosyası oluşturulup renkler, yazı tipi, tablolar ve form tasarlandı.
+Ana sayfaya 4'lü manzara galerisi eklendi, üst menü ve galeri Flexbox ile hizalandı.
+Dar ekranlar için medya sorgusu (@media) ile mobil uyum sağlandı.
 
 5. Hafta
-- uygulama.js dosyası oluşturularak tüm sayfalara bağlandı.
-- Üst menüye Karanlık / Aydınlık mod butonu eklendi.
-- Mobil görünümde sağdan kayarak açılan menü yapıldı.
+uygulama.js dosyası oluşturularak tüm sayfalara bağlandı.
+Üst menüye Karanlık / Aydınlık mod butonu eklendi.
+Mobil görünümde sağdan kayarak açılan menü yapıldı.
