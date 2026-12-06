@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <script src="js/uygulama.js" defer></script>
     <title>Başkent Rehberi - Ana Sayfa</title>
 </head>
+
 <body>
 
 
@@ -21,16 +23,45 @@
                 <li><a href="ziyaretci-defteri.html">Ziyaretçi Defteri</a></li>
             </ul>
         </nav>
-        <button id="tema">Karanlık</button>
+        <button id="tema" aria-label="Tema değiştir" title="Tema değiştir"></button>
         <button id="menuDugme">☰</button>
     </header>
 
 
     <main>
-        
+        <section class="slider">
+            <div class="slider-ray">
+                <a href="gezilecek-yerler.html" class="slayt">
+                    <img src="img/Anıtkabir.jpg" alt="Anıtkabir">
+                    <div class="slayt-yazi">
+                        <h2>Gezilecek Yerler</h2>
+                        <p>Anıtkabir, Ankara Kalesi ve şehrin simge noktalarını keşfet.</p>
+                    </div>
+                </a>
+                <a href="muzeler.html" class="slayt">
+                    <img src="img/anadolu.jpg" alt="Anadolu Medeniyetleri Müzesi">
+                    <div class="slayt-yazi">
+                        <h2>Müzeler</h2>
+                        <p>Anadolu'nun binlerce yıllık tarihine tanıklık eden müzeler.</p>
+                    </div>
+                </a>
+                <a href="lezzetler.html" class="slayt">
+                    <img src="img/ssk.jpg" alt="Ankara Lezzetleri">
+                    <div class="slayt-yazi">
+                        <h2>Ne Yenir?</h2>
+                        <p>Ankara simidi, Aspava ve başkentin meşhur tatları.</p>
+                    </div>
+                </a>
+            </div>
+
+            <button type="button" class="slider-ok sol" id="oncekiSlayt">&#10094;</button>
+            <button type="button" class="slider-ok sag" id="sonrakiSlayt">&#10095;</button>
+        </section>
+
         <section>
             <h2>Ankara'ya Hoş Geldiniz</h2>
-            <p>Başkentimize hoş geldiniz! Bu rehberde Ankara'nın sadece gri binalardan ibaret olmadığını, harika rotaları ve eşsiz lezzetleri olduğunu göreceksiniz.</p>
+            <p>Başkentimize hoş geldiniz! Bu rehberde Ankara'nın sadece gri binalardan ibaret olmadığını, harika
+                rotaları ve eşsiz lezzetleri olduğunu göreceksiniz.</p>
         </section>
         <br>
 
@@ -56,10 +87,11 @@
         </section>
     </main>
 
-    
+
     <footer>
         <p>Ağ Tabanlı Programlama Projesi</p>
     </footer>
 
 </body>
+
 </html>

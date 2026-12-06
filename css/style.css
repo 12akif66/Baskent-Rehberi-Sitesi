@@ -113,6 +113,86 @@ article img {
     object-fit: cover;
 }
 
+/* Ana sayfa slider */
+.slider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+.slider-ray {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slayt {
+    min-width: 100%;
+    position: relative;
+    display: block;
+    text-decoration: none;
+}
+
+.slayt img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.slayt-yazi {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.slayt-yazi h2 {
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    border: none;
+}
+
+.slayt-yazi p {
+    color: #f0f0f0;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.slider-ok,
+body.karanlik .slider-ok {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.slider-ok:hover,
+body.karanlik .slider-ok:hover {
+    background-color: rgba(0, 0, 0, 0.85);
+    color: #ffffff;
+}
+
+.slider-ok.sol {
+    left: 12px;
+}
+
+.slider-ok.sag {
+    right: 12px;
+}
+
 /* Ana Sayfa 4'lü Manzara Galerisi */
 .manzara-galeri {
     display: flex;
@@ -188,6 +268,24 @@ button {
     cursor: pointer;
 }
 
+/* Form doğrulama */
+.hata {
+    border: 2px solid #C62828;
+}
+
+.alan-hata {
+    display: block;
+    color: #C62828;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin: 4px 0 8px 0;
+}
+
+.mesaj-basari {
+    color: #2E7D32;
+    font-weight: bold;
+}
+
 button:hover {
     background-color: var(--ana-renk);
     color: white;
@@ -240,7 +338,26 @@ body.karanlik button:hover {
     color: #F3EFEA;
 }
 
+body.karanlik .alan-hata {
+    color: #FF8A80;
+}
+body.karanlik .mesaj-basari {
+    color: #81C784;
+}
 
+
+#tema {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
 
 
 #menuDugme {
@@ -257,13 +374,11 @@ body.karanlik button:hover {
     }
 
     header h1 {
-        font-size: 1.1rem;
+        font-size: 1.3rem;
     }
 
     #tema {
         margin-left: auto;
-        padding: 6px 10px;
-        font-size: 0.85rem;
     }
 
     #menuDugme {
@@ -303,6 +418,39 @@ body.karanlik button:hover {
     main {
         margin: 12px;
         padding: 16px;
+    }
+
+    .slayt img {
+        height: 220px;
+    }
+
+    .slayt-yazi {
+        padding: 12px 14px;
+    }
+
+    .slayt-yazi h2 {
+        font-size: 1.1rem;
+    }
+
+    .slayt-yazi p {
+        font-size: 0.85rem;
+        line-height: 1.35;
+    }
+
+    .slider-ok,
+    body.karanlik .slider-ok {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+        top: 40%;
+    }
+
+    .slider-ok.sol {
+        left: 8px;
+    }
+
+    .slider-ok.sag {
+        right: 8px;
     }
 
     .manzara-galeri img {

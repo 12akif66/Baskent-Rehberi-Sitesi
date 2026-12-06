@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <script src="js/uygulama.js" defer></script>
     <title>Başkent Rehberi - Ziyaretçi Defteri</title>
 </head>
+
 <body>
     <header>
         <h1>BAŞKENT REHBERİ</h1>
@@ -19,7 +21,7 @@
                 <li><a href="ziyaretci-defteri.html" class="aktif">Ziyaretçi Defteri</a></li>
             </ul>
         </nav>
-        <button id="tema">Karanlık</button>
+        <button id="tema" aria-label="Tema değiştir" title="Tema değiştir"></button>
         <button id="menuDugme">☰</button>
     </header>
 
@@ -29,20 +31,20 @@
             <p>Ankara'daki geziniz nasıldı? Deneyimlerinizi ve mekan önerilerinizi bizimle paylaşın.</p>
             <hr>
 
-            
-            <form action="#" method="get" id="yorumFormu">
+            <form action="#" method="get" id="yorumFormu" novalidate>
                 <p>
                     <label for="adsoyad">Adınız Soyadınız:</label><br>
                     <!-- isim -->
                     <input type="text" id="adsoyad" name="adsoyad" placeholder="Örn. Mehmet Akif" required>
+                    <span id="adHata" class="alan-hata"></span>
                 </p>
-                
+
                 <p>
                     Ziyaret Amacınız:<br>
                     <!-- tekli seçmeli -->
                     <input type="radio" id="turistik" name="amac" value="turistik" checked>
                     <label for="turistik">Turistik Gezi</label>
-                    
+
                     <input type="radio" id="ogrenci" name="amac" value="ogrenci">
                     <label for="ogrenci">Öğrencilik / Eğitim</label>
                 </p>
@@ -62,10 +64,12 @@
                     <label for="yorum">Yorumunuz ve Mekan Öneriniz:</label><br>
                     <!-- Uzun metin -->
                     <textarea id="yorum" name="yorum" rows="4" cols="40" required></textarea>
+                    <span id="yorumHata" class="alan-hata"></span>
                 </p>
 
                 <!-- Form gönderme butonu -->
                 <button type="submit">Yorumu Gönder</button>
+                <p id="formMesaj"></p>
             </form>
         </section>
     </main>
@@ -74,4 +78,5 @@
         <p>Ağ Tabanlı Programlama Projesi</p>
     </footer>
 </body>
+
 </html>
