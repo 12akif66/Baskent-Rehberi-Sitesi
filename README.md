@@ -26,3 +26,8 @@ Haftalık İlerleme
 - uygulama.js dosyası oluşturularak tüm sayfalara bağlandı.
 - Üst menüye Karanlık / Aydınlık mod butonu eklendi.
 - Mobil görünümde sağdan kayarak açılan menü yapıldı.
+
+6. Hafta
+- Ziyaretçi Defteri sayfasına JavaScript ile form doğrulama eklendi.
+- Ana sayfanın üstüne otomatik kayan ve sayfalara yönlendiren fotoğraf slider'ı yapıldı.
+- Karanlık / Aydınlık mod butonu ay ve güneş sembolüne çevrilip mobil görünüm düzenlendi.
