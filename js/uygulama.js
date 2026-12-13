@@ -1,18 +1,25 @@
-// Karanlık / Aydınlık mod
+// Karanlık / Aydınlık mod (localStorage destekli)
 const temaDugme = document.querySelector("#tema");
 
 const ayIkon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 const gunesIkon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
 
-temaDugme.innerHTML = ayIkon;
+if (localStorage.getItem("tema") === "karanlik") {
+    document.body.classList.add("karanlik");
+    temaDugme.innerHTML = gunesIkon;
+} else {
+    temaDugme.innerHTML = ayIkon;
+}
 
 temaDugme.addEventListener("click", function () {
     document.body.classList.toggle("karanlik");
 
     if (document.body.classList.contains("karanlik")) {
         temaDugme.innerHTML = gunesIkon;
+        localStorage.setItem("tema", "karanlik");
     } else {
         temaDugme.innerHTML = ayIkon;
+        localStorage.setItem("tema", "aydinlik");
     }
 });
 
@@ -35,15 +42,65 @@ menuDugme.addEventListener("click", function () {
 });
 
 
-// Form doğrulama
+// Form doğrulama ve localStorage yorum kaydı
 const yorumFormu = document.querySelector("#yorumFormu");
 
 if (yorumFormu) {
     const adInput = document.querySelector("#adsoyad");
+    const favoriSelect = document.querySelector("#favori");
     const yorumInput = document.querySelector("#yorum");
     const adHata = document.querySelector("#adHata");
     const yorumHata = document.querySelector("#yorumHata");
     const formMesaj = document.querySelector("#formMesaj");
+    const yorumListesi = document.querySelector("#yorumListesi");
+
+    let yorumlar = JSON.parse(localStorage.getItem("ziyaretciYorumlari")) || [];
+
+    function yorumlariGoster() {
+        yorumListesi.innerHTML = "";
+
+        if (yorumlar.length === 0) {
+            const bosMesaj = document.createElement("p");
+            bosMesaj.className = "yorum-bos";
+            bosMesaj.textContent = "Henüz yorum yapılmamış. İlk yorumu siz bırakın!";
+            yorumListesi.appendChild(bosMesaj);
+            return;
+        }
+
+        yorumlar.forEach(function (kayit) {
+            const kart = document.createElement("article");
+            kart.className = "yorum-kart";
+
+            const ust = document.createElement("div");
+            ust.className = "yorum-ust";
+
+            const isim = document.createElement("strong");
+            isim.textContent = kayit.ad;
+
+            const tarih = document.createElement("span");
+            tarih.className = "yorum-tarih";
+            tarih.textContent = kayit.tarih;
+
+            ust.appendChild(isim);
+            ust.appendChild(tarih);
+
+            const bilgi = document.createElement("p");
+            bilgi.className = "yorum-bilgi";
+            bilgi.textContent = `Ziyaret Amacı: ${kayit.amac} | Favori Yer: ${kayit.favori}`;
+
+            const metin = document.createElement("p");
+            metin.className = "yorum-metin";
+            metin.textContent = kayit.yorum;
+
+            kart.appendChild(ust);
+            kart.appendChild(bilgi);
+            kart.appendChild(metin);
+
+            yorumListesi.appendChild(kart);
+        });
+    }
+
+    yorumlariGoster();
 
     yorumFormu.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -72,7 +129,23 @@ if (yorumFormu) {
         }
 
         if (gecerli) {
-            formMesaj.textContent = "Teşekkürler, yorumunuz alındı!";
+            const seciliAmac = document.querySelector('input[name="amac"]:checked');
+            const amacMetin = seciliAmac && seciliAmac.value === "ogrenci" ? "Öğrencilik / Eğitim" : "Turistik Gezi";
+            const favoriMetin = favoriSelect.options[favoriSelect.selectedIndex].text;
+
+            const yeniYorum = {
+                ad: ad,
+                amac: amacMetin,
+                favori: favoriMetin,
+                yorum: yorum,
+                tarih: new Date().toLocaleDateString("tr-TR")
+            };
+
+            yorumlar.unshift(yeniYorum);
+            localStorage.setItem("ziyaretciYorumlari", JSON.stringify(yorumlar));
+            yorumlariGoster();
+
+            formMesaj.textContent = "Teşekkürler, yorumunuz kaydedildi!";
             formMesaj.classList.add("mesaj-basari");
             yorumFormu.reset();
         }

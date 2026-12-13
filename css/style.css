@@ -286,6 +286,42 @@ button {
     font-weight: bold;
 }
 
+/* Gönderilen yorumlar listesi */
+.yorum-kart {
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--kenar);
+    border-radius: 8px;
+    background-color: var(--zemin);
+}
+
+.yorum-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.yorum-tarih {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.yorum-bilgi {
+    font-size: 0.9rem;
+    margin: 0 0 8px 0;
+    color: var(--ana-renk);
+}
+
+.yorum-metin {
+    margin: 0;
+}
+
+.yorum-bos {
+    font-style: italic;
+    opacity: 0.75;
+}
+
 button:hover {
     background-color: var(--ana-renk);
     color: white;
