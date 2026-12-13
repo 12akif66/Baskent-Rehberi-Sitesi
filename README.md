@@ -31,3 +31,8 @@ Haftalık İlerleme
 - Ziyaretçi Defteri sayfasına JavaScript ile form doğrulama eklendi.
 - Ana sayfanın üstüne otomatik kayan ve sayfalara yönlendiren fotoğraf slider'ı yapıldı.
 - Karanlık / Aydınlık mod butonu ay ve güneş sembolüne çevrilip mobil görünüm düzenlendi.
+
+7. Hafta
+- Karanlık / Aydınlık mod tercihi localStorage ile kaydedilerek sayfa geçişlerinde ve yenilemelerde korunması sağlandı.
+- Ziyaretçi Defteri formundan gönderilen yorumların localStorage'a kaydedilip kartlar halinde listelenmesi eklendi.
+- Yorum kartlarının aydınlık ve karanlık mod uyumlu CSS tasarımları yapıldı.
