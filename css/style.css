@@ -322,6 +322,52 @@ button {
     opacity: 0.75;
 }
 
+/* Yorum düzenle ve sil butonları */
+.gizli {
+    display: none;
+}
+
+.yorum-butonlar {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.yorum-duzenle,
+.yorum-sil {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.yorum-sil,
+body.karanlik .yorum-sil {
+    background-color: #C62828;
+    color: #ffffff;
+}
+
+.yorum-sil:hover,
+body.karanlik .yorum-sil:hover {
+    background-color: #8E0000;
+    color: #ffffff;
+}
+
+#iptalBtn,
+body.karanlik #iptalBtn {
+    background-color: var(--kenar);
+    color: var(--metin);
+    margin-left: 8px;
+}
+
+#iptalBtn:hover {
+    background-color: var(--ana-renk);
+    color: #ffffff;
+}
+
+body.karanlik #iptalBtn:hover {
+    background-color: #6B1D2A;
+    color: #F3EFEA;
+}
+
 button:hover {
     background-color: var(--ana-renk);
     color: white;

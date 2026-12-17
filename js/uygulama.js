@@ -42,7 +42,7 @@ menuDugme.addEventListener("click", function () {
 });
 
 
-// Form doğrulama ve localStorage yorum kaydı
+// Form doğrulama, localStorage yorum kaydı, düzenleme ve silme
 const yorumFormu = document.querySelector("#yorumFormu");
 
 if (yorumFormu) {
@@ -53,8 +53,27 @@ if (yorumFormu) {
     const yorumHata = document.querySelector("#yorumHata");
     const formMesaj = document.querySelector("#formMesaj");
     const yorumListesi = document.querySelector("#yorumListesi");
+    const gonderBtn = yorumFormu.querySelector('button[type="submit"]');
+    const iptalBtn = document.querySelector("#iptalBtn");
 
     let yorumlar = JSON.parse(localStorage.getItem("ziyaretciYorumlari")) || [];
+    let duzenlenenIndeks = null;
+
+    function hatalariTemizle() {
+        adInput.classList.remove("hata");
+        yorumInput.classList.remove("hata");
+        adHata.textContent = "";
+        yorumHata.textContent = "";
+        formMesaj.textContent = "";
+        formMesaj.className = "";
+    }
+
+    function duzenlemeyiIptalEt() {
+        duzenlenenIndeks = null;
+        gonderBtn.textContent = "Yorumu Gönder";
+        iptalBtn.classList.add("gizli");
+        yorumFormu.reset();
+    }
 
     function yorumlariGoster() {
         yorumListesi.innerHTML = "";
@@ -67,7 +86,7 @@ if (yorumFormu) {
             return;
         }
 
-        yorumlar.forEach(function (kayit) {
+        yorumlar.forEach(function (kayit, sira) {
             const kart = document.createElement("article");
             kart.className = "yorum-kart";
 
@@ -92,13 +111,73 @@ if (yorumFormu) {
             metin.className = "yorum-metin";
             metin.textContent = kayit.yorum;
 
+            const butonAlani = document.createElement("div");
+            butonAlani.className = "yorum-butonlar";
+
+            const duzenleBtn = document.createElement("button");
+            duzenleBtn.type = "button";
+            duzenleBtn.className = "yorum-duzenle";
+            duzenleBtn.textContent = "Düzenle";
+
+            duzenleBtn.addEventListener("click", function () {
+                hatalariTemizle();
+                adInput.value = kayit.ad;
+                yorumInput.value = kayit.yorum;
+
+                const amacDeger = kayit.amac === "Öğrencilik / Eğitim" ? "ogrenci" : "turistik";
+                const ilgiliRadyo = document.querySelector(`input[name="amac"][value="${amacDeger}"]`);
+                if (ilgiliRadyo) {
+                    ilgiliRadyo.checked = true;
+                }
+
+                for (let i = 0; i < favoriSelect.options.length; i++) {
+                    if (favoriSelect.options[i].text === kayit.favori) {
+                        favoriSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+
+                duzenlenenIndeks = sira;
+                gonderBtn.textContent = "Yorumu Güncelle";
+                iptalBtn.classList.remove("gizli");
+                yorumFormu.scrollIntoView({ behavior: "smooth" });
+                adInput.focus();
+            });
+
+            const silBtn = document.createElement("button");
+            silBtn.type = "button";
+            silBtn.className = "yorum-sil";
+            silBtn.textContent = "Sil";
+
+            silBtn.addEventListener("click", function () {
+                yorumlar.splice(sira, 1);
+
+                if (duzenlenenIndeks === sira) {
+                    duzenlemeyiIptalEt();
+                } else if (duzenlenenIndeks !== null && sira < duzenlenenIndeks) {
+                    duzenlenenIndeks--;
+                }
+
+                localStorage.setItem("ziyaretciYorumlari", JSON.stringify(yorumlar));
+                yorumlariGoster();
+            });
+
+            butonAlani.appendChild(duzenleBtn);
+            butonAlani.appendChild(silBtn);
+
             kart.appendChild(ust);
             kart.appendChild(bilgi);
             kart.appendChild(metin);
+            kart.appendChild(butonAlani);
 
             yorumListesi.appendChild(kart);
         });
     }
+
+    iptalBtn.addEventListener("click", function () {
+        hatalariTemizle();
+        duzenlemeyiIptalEt();
+    });
 
     yorumlariGoster();
 
@@ -109,12 +188,7 @@ if (yorumFormu) {
         const yorum = yorumInput.value.trim();
         let gecerli = true;
 
-        adInput.classList.remove("hata");
-        yorumInput.classList.remove("hata");
-        adHata.textContent = "";
-        yorumHata.textContent = "";
-        formMesaj.textContent = "";
-        formMesaj.className = "";
+        hatalariTemizle();
 
         if (ad.length < 3) {
             adInput.classList.add("hata");
@@ -133,7 +207,7 @@ if (yorumFormu) {
             const amacMetin = seciliAmac && seciliAmac.value === "ogrenci" ? "Öğrencilik / Eğitim" : "Turistik Gezi";
             const favoriMetin = favoriSelect.options[favoriSelect.selectedIndex].text;
 
-            const yeniYorum = {
+            const kayitVerisi = {
                 ad: ad,
                 amac: amacMetin,
                 favori: favoriMetin,
@@ -141,13 +215,20 @@ if (yorumFormu) {
                 tarih: new Date().toLocaleDateString("tr-TR")
             };
 
-            yorumlar.unshift(yeniYorum);
+            if (duzenlenenIndeks !== null) {
+                kayitVerisi.tarih += " (düzenlendi)";
+                yorumlar[duzenlenenIndeks] = kayitVerisi;
+                duzenlemeyiIptalEt();
+                formMesaj.textContent = "Yorumunuz güncellendi!";
+            } else {
+                yorumlar.unshift(kayitVerisi);
+                yorumFormu.reset();
+                formMesaj.textContent = "Teşekkürler, yorumunuz kaydedildi!";
+            }
+
             localStorage.setItem("ziyaretciYorumlari", JSON.stringify(yorumlar));
             yorumlariGoster();
-
-            formMesaj.textContent = "Teşekkürler, yorumunuz kaydedildi!";
             formMesaj.classList.add("mesaj-basari");
-            yorumFormu.reset();
         }
     });
 }
