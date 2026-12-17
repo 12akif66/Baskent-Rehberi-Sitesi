@@ -36,3 +36,8 @@ Haftalık İlerleme
 - Karanlık / Aydınlık mod tercihi localStorage ile kaydedilerek sayfa geçişlerinde ve yenilemelerde korunması sağlandı.
 - Ziyaretçi Defteri formundan gönderilen yorumların localStorage'a kaydedilip kartlar halinde listelenmesi eklendi.
 - Yorum kartlarının aydınlık ve karanlık mod uyumlu CSS tasarımları yapıldı.
+
+8. Hafta
+- Ziyaretçi Defteri'ndeki kayıtlı yorum kartlarına Düzenle ve Sil butonları eklendi.
+- Düzenleme modunda formun mevcut verilerle dolması, Vazgeç seçeneği ve güncelleme sonrası localStorage kaydı sağlandı.
+- Silinen yorumların hem ekrandan hem de localStorage üzerinden kalıcı olarak kaldırılması eklendi.
