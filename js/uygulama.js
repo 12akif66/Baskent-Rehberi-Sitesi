@@ -153,6 +153,7 @@ if (yorumFormu) {
                 yorumlar.splice(sira, 1);
 
                 if (duzenlenenIndeks === sira) {
+                    hatalariTemizle();
                     duzenlemeyiIptalEt();
                 } else if (duzenlenenIndeks !== null && sira < duzenlenenIndeks) {
                     duzenlenenIndeks--;

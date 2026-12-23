@@ -106,11 +106,118 @@ img {
     height: auto;
     border-radius: 8px;
 }  
-/* Mekan ve yemek fotoğraflarını yazılarla aynı genişliğe getirimek için */
-article img {
-    width: 100%;
-    max-height: 450px;
+.alt-baslik {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--ana-renk);
+    font-weight: 600;
+}
+
+/* Yatay mekan ve lezzet kartları */
+.mekan-kart {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--kenar);
+    border-radius: 10px;
+    background-color: var(--zemin);
+}
+
+.mekan-kart img {
+    width: 260px;
+    height: 180px;
     object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+
+.kart-icerik {
+    flex: 1;
+}
+
+.kart-icerik h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.kart-icerik p {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.kart-icerik p:last-child {
+    margin-bottom: 0;
+}
+
+.detay-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: var(--ana-renk);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.detay-btn:hover {
+    background-color: var(--vurgu-renk);
+    color: var(--ana-renk);
+}
+
+/* Detay sayfaları */
+.geri-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-bottom: 16px;
+    border: 1px solid var(--kenar);
+    border-radius: 6px;
+    background-color: var(--zemin);
+    color: var(--ana-renk);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.geri-btn:hover {
+    background-color: var(--ana-renk);
+    color: #ffffff;
+}
+
+.detay-gorsel {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 12px 0 20px 0;
+}
+
+.bilgi-kutusu {
+    padding: 16px 20px;
+    margin: 24px 0;
+    border-left: 4px solid var(--ana-renk);
+    border-radius: 8px;
+    background-color: var(--zemin);
+}
+
+.bilgi-kutusu h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.bilgi-kutusu ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.bilgi-kutusu li {
+    margin-bottom: 6px;
+}
+
+.bilgi-kutusu li:last-child {
+    margin-bottom: 0;
 }
 
 /* Ana sayfa slider */
@@ -209,7 +316,8 @@ body.karanlik .slider-ok:hover {
 /* Tablonun dar ekranda sayfayı bozmadan yana kayması için */
 .tablo-kutu {
     overflow-x: auto;
-} 
+    margin-bottom: 36px;
+}
 
 table {
     width: 100%;
@@ -427,6 +535,20 @@ body.karanlik .mesaj-basari {
     color: #81C784;
 }
 
+body.karanlik .detay-btn {
+    background-color: var(--vurgu-renk);
+    color: #1A1416;
+}
+
+body.karanlik .detay-btn:hover {
+    background-color: #6B1D2A;
+    color: #F3EFEA;
+}
+
+body.karanlik .geri-btn:hover {
+    background-color: var(--vurgu-renk);
+    color: #1A1416;
+}
 
 #tema {
     display: flex;
@@ -537,5 +659,20 @@ body.karanlik .mesaj-basari {
 
     .manzara-galeri img {
         width: 100%;
+    }
+
+    .mekan-kart {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .mekan-kart img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .detay-gorsel {
+        height: 220px;
     }
 }
